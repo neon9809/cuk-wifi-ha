@@ -19,7 +19,10 @@
     "error": {
       "duplicate_entities": "Each port must use a different source entity.",
       "missing_entity": "Every port must have a source entity selected.",
-      "unique_id_conflict": "Another decoder device already uses these source entities."
+      "unique_id_conflict": "Another decoder device already uses these source entities.",
+      "unknown_entity": "One of the selected entities no longer exists.",
+      "not_xiaomi_home": "Source entities must come from the Xiaomi Home integration.",
+      "undecodable_state": "One of the selected entities has a state that cannot be decoded."
     }
   },
   "options": {
@@ -41,7 +44,10 @@
     "error": {
       "duplicate_entities": "Each port must use a different source entity.",
       "missing_entity": "Every port must have a source entity selected.",
-      "unique_id_conflict": "Another decoder device already uses these source entities."
+      "unique_id_conflict": "Another decoder device already uses these source entities.",
+      "unknown_entity": "One of the selected entities no longer exists.",
+      "not_xiaomi_home": "Source entities must come from the Xiaomi Home integration.",
+      "undecodable_state": "One of the selected entities has a state that cannot be decoded."
     }
   },
   "entity": {

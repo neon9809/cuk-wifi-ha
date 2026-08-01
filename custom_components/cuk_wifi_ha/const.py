@@ -7,6 +7,9 @@ from pathlib import Path
 
 DOMAIN = "cuk_wifi_ha"
 
+# Source integration that exposes the raw uint32 port sensors.
+XIAOMI_HOME_DOMAIN = "xiaomi_home"
+
 CONF_DEVICE_NAME = "device_name"
 CONF_PORT_C1 = "port_c1_entity"
 CONF_PORT_C2 = "port_c2_entity"

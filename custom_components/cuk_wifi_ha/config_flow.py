@@ -2,13 +2,15 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from typing import Any
 
 import voluptuous as vol
 
 from homeassistant import config_entries
 from homeassistant.config_entries import ConfigFlowResult
-from homeassistant.helpers import selector
+from homeassistant.core import HomeAssistant
+from homeassistant.helpers import entity_registry as er, selector
 
 from .const import (
     CONF_DEVICE_NAME,
@@ -20,7 +22,9 @@ from .const import (
     CONF_PORT_C3A_HANDSHAKE,
     DEFAULT_DEVICE_NAME,
     DOMAIN,
+    XIAOMI_HOME_DOMAIN,
 )
+from .decoder import decode_handshake_value, decode_port_value
 
 _PORT_KEYS = (CONF_PORT_C1, CONF_PORT_C2, CONF_PORT_C3, CONF_PORT_A)
 _HANDSHAKE_KEYS = (CONF_PORT_C1C2_HANDSHAKE, CONF_PORT_C3A_HANDSHAKE)
@@ -44,6 +48,44 @@ def _validation_error(user_input: dict[str, Any]) -> str | None:
     all_selected = selected_entities + _selected_optional_entities(user_input)
     if len(all_selected) != len(set(all_selected)):
         return "duplicate_entities"
+    return None
+
+
+def _check_decodable(
+    hass: HomeAssistant, entity_id: str, decoder: Callable[[Any], Any]
+) -> str | None:
+    """Return an error key if the entity's current state cannot be decoded."""
+    state = hass.states.get(entity_id)
+    if state is None or state.state in ("unknown", "unavailable", None):
+        return None
+    try:
+        decoder(state.state)
+    except (TypeError, ValueError):
+        return "undecodable_state"
+    return None
+
+
+def _validate_source_entities(
+    hass: HomeAssistant, user_input: dict[str, Any]
+) -> str | None:
+    """Validate source entities come from Xiaomi Home and carry decodable state."""
+    ent_reg = er.async_get(hass)
+    all_entities = _selected_entities(user_input) + _selected_optional_entities(user_input)
+    for entity_id in all_entities:
+        entity_entry = ent_reg.async_get(entity_id)
+        if entity_entry is None:
+            return "unknown_entity"
+        if entity_entry.platform != XIAOMI_HOME_DOMAIN:
+            return "not_xiaomi_home"
+
+    for entity_id in _selected_entities(user_input):
+        if (error := _check_decodable(hass, entity_id, decode_port_value)) is not None:
+            return error
+    for entity_id in _selected_optional_entities(user_input):
+        if (
+            error := _check_decodable(hass, entity_id, decode_handshake_value)
+        ) is not None:
+            return error
     return None
 
 
@@ -95,6 +137,10 @@ class CukWifiHaConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         if user_input is not None:
             if (error := _validation_error(user_input)) is not None:
                 errors["base"] = error
+            elif (
+                error := _validate_source_entities(self.hass, user_input)
+            ) is not None:
+                errors["base"] = error
             else:
                 selected_entities = _selected_entities(user_input)
                 await self.async_set_unique_id("|".join(selected_entities))
@@ -131,6 +177,10 @@ class CukWifiHaOptionsFlow(config_entries.OptionsFlow):
 
         if user_input is not None:
             if (error := _validation_error(user_input)) is not None:
+                errors["base"] = error
+            elif (
+                error := _validate_source_entities(self.hass, user_input)
+            ) is not None:
                 errors["base"] = error
             else:
                 selected_entities = _selected_entities(user_input)

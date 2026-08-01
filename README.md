@@ -1,5 +1,8 @@
 # cuk-wifi-ha
 
+[![View in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=neon9809&repository=cuk-wifi-ha&category=integration)
+[![Add to Home Assistant](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start?domain=cuk_wifi_ha)
+
 `cuk-wifi-ha` 是一个 Home Assistant 自定义集成，用来解码 `ha_xiaomi_home` 暴露出的酷态科端口原始 `uint32` 数值，并生成可直接使用的电压、电流、功率、协议和端口占用状态实体。
 
 ## 适用范围
@@ -59,6 +62,19 @@ bytes(LE) = [0x00, 0x13, 0x00, 0x00]
 - `binary_sensor.in_use`
 
 ## 安装
+
+### 通过 HACS 安装
+
+本集成已收录在 HACS 默认商店，推荐通过 HACS 安装：
+
+1. 点击下方按钮在 HACS 中打开本仓库，然后点击「下载」：
+
+   [![View in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=neon9809&repository=cuk-wifi-ha&category=integration)
+
+2. 下载完成后重启 Home Assistant。
+3. 点击下方按钮一键进入配置流程，依次选择来自 `Xiaomi Home` 的四个原始传感器：
+
+   [![Add to Home Assistant](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start?domain=cuk_wifi_ha)
 
 ### 手动安装
 

@@ -19,7 +19,10 @@
     "error": {
       "duplicate_entities": "每个端口都必须选择不同的源实体。",
       "missing_entity": "每个端口都必须选择源实体。",
-      "unique_id_conflict": "已有其他解码设备使用了这些源实体。"
+      "unique_id_conflict": "已有其他解码设备使用了这些源实体。",
+      "unknown_entity": "所选实体中有实体已不存在。",
+      "not_xiaomi_home": "源实体必须来自 Xiaomi Home 集成。",
+      "undecodable_state": "所选实体中有实体的当前状态无法被解码。"
     }
   },
   "options": {
@@ -41,7 +44,10 @@
     "error": {
       "duplicate_entities": "每个端口都必须选择不同的源实体。",
       "missing_entity": "每个端口都必须选择源实体。",
-      "unique_id_conflict": "已有其他解码设备使用了这些源实体。"
+      "unique_id_conflict": "已有其他解码设备使用了这些源实体。",
+      "unknown_entity": "所选实体中有实体已不存在。",
+      "not_xiaomi_home": "源实体必须来自 Xiaomi Home 集成。",
+      "undecodable_state": "所选实体中有实体的当前状态无法被解码。"
     }
   },
   "entity": {
