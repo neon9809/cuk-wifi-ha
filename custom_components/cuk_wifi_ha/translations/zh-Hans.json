@@ -1,0 +1,74 @@
+{
+  "title": "CUK WiFi HA",
+  "config": {
+    "step": {
+      "user": {
+        "title": "添加解码设备",
+        "description": "本集成仅适用于 CUKTECH TA1208 与 AP01 万象屏组合使用时，通过 Xiaomi Home 集成暴露出的原始端口传感器。",
+        "data": {
+          "device_name": "设备名称",
+          "port_c1_entity": "C1 原始传感器",
+          "port_c2_entity": "C2 原始传感器",
+          "port_c3_entity": "C3 原始传感器",
+          "port_a_entity": "A 原始传感器",
+          "port_c1c2_handshake_entity": "C1/C2 握手协议传感器（可选）",
+          "port_c3a_handshake_entity": "C3/A 握手协议传感器（可选）"
+        }
+      }
+    },
+    "error": {
+      "duplicate_entities": "每个端口都必须选择不同的源实体。",
+      "missing_entity": "每个端口都必须选择源实体。",
+      "unique_id_conflict": "已有其他解码设备使用了这些源实体。"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "重新配置解码设备",
+        "description": "更新原始传感器实体或设备名称，保存后将自动重载生效。",
+        "data": {
+          "device_name": "设备名称",
+          "port_c1_entity": "C1 原始传感器",
+          "port_c2_entity": "C2 原始传感器",
+          "port_c3_entity": "C3 原始传感器",
+          "port_a_entity": "A 原始传感器",
+          "port_c1c2_handshake_entity": "C1/C2 握手协议传感器（可选）",
+          "port_c3a_handshake_entity": "C3/A 握手协议传感器（可选）"
+        }
+      }
+    },
+    "error": {
+      "duplicate_entities": "每个端口都必须选择不同的源实体。",
+      "missing_entity": "每个端口都必须选择源实体。",
+      "unique_id_conflict": "已有其他解码设备使用了这些源实体。"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "voltage": {
+        "name": "{port} 电压"
+      },
+      "current": {
+        "name": "{port} 电流"
+      },
+      "power": {
+        "name": "{port} 功率"
+      },
+      "protocol": {
+        "name": "{port} 协议"
+      },
+      "raw_hex": {
+        "name": "{port} 原始十六进制"
+      },
+      "supported_protocols": {
+        "name": "{port} 支持的协议"
+      }
+    },
+    "binary_sensor": {
+      "in_use": {
+        "name": "{port} 使用中"
+      }
+    }
+  }
+}

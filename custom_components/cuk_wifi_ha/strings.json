@@ -1,0 +1,74 @@
+{
+  "title": "CUK WiFi HA",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add decoder device",
+        "description": "This integration only supports CUKTECH TA1208 used together with the AP01 display screen. Select the source sensor entities created by Xiaomi Home.",
+        "data": {
+          "device_name": "Device name",
+          "port_c1_entity": "C1 raw sensor",
+          "port_c2_entity": "C2 raw sensor",
+          "port_c3_entity": "C3 raw sensor",
+          "port_a_entity": "A raw sensor",
+          "port_c1c2_handshake_entity": "C1/C2 handshake sensor (optional)",
+          "port_c3a_handshake_entity": "C3/A handshake sensor (optional)"
+        }
+      }
+    },
+    "error": {
+      "duplicate_entities": "Each port must use a different source entity.",
+      "missing_entity": "Every port must have a source entity selected.",
+      "unique_id_conflict": "Another decoder device already uses these source entities."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Reconfigure decoder device",
+        "description": "Update the source sensor entities or device name. Changes are applied after reloading.",
+        "data": {
+          "device_name": "Device name",
+          "port_c1_entity": "C1 raw sensor",
+          "port_c2_entity": "C2 raw sensor",
+          "port_c3_entity": "C3 raw sensor",
+          "port_a_entity": "A raw sensor",
+          "port_c1c2_handshake_entity": "C1/C2 handshake sensor (optional)",
+          "port_c3a_handshake_entity": "C3/A handshake sensor (optional)"
+        }
+      }
+    },
+    "error": {
+      "duplicate_entities": "Each port must use a different source entity.",
+      "missing_entity": "Every port must have a source entity selected.",
+      "unique_id_conflict": "Another decoder device already uses these source entities."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "voltage": {
+        "name": "{port} Voltage"
+      },
+      "current": {
+        "name": "{port} Current"
+      },
+      "power": {
+        "name": "{port} Power"
+      },
+      "protocol": {
+        "name": "{port} Protocol"
+      },
+      "raw_hex": {
+        "name": "{port} Raw Hex"
+      },
+      "supported_protocols": {
+        "name": "{port} Supported Protocols"
+      }
+    },
+    "binary_sensor": {
+      "in_use": {
+        "name": "{port} In Use"
+      }
+    }
+  }
+}

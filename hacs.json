@@ -1,0 +1,9 @@
+{
+  "name": "cuk-wifi-ha",
+  "country": "CN",
+  "domains": [
+    "cuk_wifi_ha"
+  ],
+  "homeassistant": "2024.6.0",
+  "render_readme": true
+}
