@@ -57,6 +57,7 @@ PROTOCOL_MAP: dict[int, str] = {
     0x60: "usb_a",
     0x70: "usb_a_qc",
     0x80: "pd",
+    0x15: "AVS"
 }
 
 ATTR_SOURCE_ENTITY_ID = "source_entity_id"
